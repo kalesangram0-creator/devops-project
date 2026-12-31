@@ -2,21 +2,22 @@ pipeline {
     agent any
 
     stages {
-        stage('Build') {
+        stage('Checkout') {
             steps {
-                echo 'Building Flask Application'
+                git branch: 'master',
+                    url: 'https://github.com/kalesangram0-creator/devops-project.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t my-devops-app .'
             }
         }
 
         stage('Test') {
             steps {
-                echo 'Testing Flask Application'
-            }
-        }
-
-        stage('Deploy') {
-            steps {
-                echo 'Deploying Flask Application'
+                sh 'docker images my-devops-app'
             }
         }
     }
