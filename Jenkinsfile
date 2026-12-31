@@ -20,5 +20,13 @@ pipeline {
                 sh 'docker images my-devops-app'
             }
         }
+
+        stage('Deploy') {
+            steps {
+                sh 'docker stop flask-container || true'
+                sh 'docker rm flask-container || true'
+                sh 'docker run -d --name flask-container -p 8080:5000 my-devops-app'
+            }
+        }
     }
 }
